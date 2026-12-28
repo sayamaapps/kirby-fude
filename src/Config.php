@@ -96,10 +96,8 @@ class Config
 				throw self::invalid("collection \"$name\": unknown action \"$action\"");
 			}
 		}
-		if ($actions === []) {
-			throw self::invalid("collection \"$name\": no actions");
-		}
-		if ($kind === 'page' && $actions !== ['update']) {
+		// An empty list is a read-only collection: the bot sees its entries, no draft can change it.
+		if ($kind === 'page' && $actions !== [] && $actions !== ['update']) {
 			throw self::invalid("collection \"$name\": kind page allows only the action update");
 		}
 		if (in_array('replace', $actions, true) && $kind !== 'structure') {

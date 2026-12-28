@@ -10,6 +10,12 @@ All notable changes to this project are documented here. Versions follow
 - The route JSON carries `format`; it increases only when a field is
   removed, renamed or changes meaning. New fields alone don't increase it.
 
+## [Unreleased]
+
+### Added
+
+- **Read-only collections.** `actions: []` (a blueprint marker or `fude.php`) now declares a collection the bot can read but never change: the schema lists its fields and entries, every draft for it is a 422. Until now an empty list was a configuration error. Reach: nothing new can be written; a site that wants the bot to know existing data (opening hours, categories) no longer has to make it editable.
+
 ## [1.14.0] — 2026-11-27
 
 ### Added
