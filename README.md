@@ -66,7 +66,7 @@ Enable Fude with `'sayamaapps.fude.active' => true` in `site/config/config.php`,
 | `kind` | `structure` (default; needs `page`, `field`), `pages` (child pages; needs `parent`, `template`; `status` after publish: `listed` (default) or `unlisted`), or `page` (the page itself; `update` only) |
 | `key` | Identifies an entry: a `text`, `select` or `date` field, always required. Default: the first text field. A list of such fields (`'key' => ['from', 'area']`) is a composite key for entries that are only unique by the combination: every part is required, two entries may share a part but not the whole key, and parts compare case-insensitively and trimmed. An `update` or `delete` then names the entry with `key` as an object of every part (`{"from": "2026-12-24", "area": "kitchen"}`), where a single-field key takes the text. |
 | `label`, `description`, `fields` | Shown to the bot; `fields` as below (a `pages` collection needs `title`) |
-| `actions` | `create`, `update` (default), `delete`, `replace` (structure only) |
+| `actions` | `create`, `update` (default), `delete`, `replace` (structure only). An empty list (`'actions' => []`, in a blueprint `actions: []`) makes the collection read-only: the schema shows its fields and entries, every draft for it is a 422. |
 | `maxEntries` | `structure`: at most 1–100 rows, checked on `create` and `replace` |
 | `insert` | `structure`: `top` or `bottom` (default) for a created row |
 | `touch` | `structure`, `page`: `['field' => 'stand', 'value' => 'today']` sets that page date to today on every draft. With `'editable' => true`, a draft may name another day; `'default' => 'saturday'` (any weekday) gives a draft without a date the next such day instead of today. |
